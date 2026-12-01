@@ -10,9 +10,9 @@
 
 <p align="center">
   <a href="https://mellow-data-portal.pages.dev">Mellow Data Portal</a> &middot;
-  <a href="https://mellow-ip-watch.seris-omarchakib.workers.dev/openapi.json">OpenAPI 3.1</a> &middot;
-  <a href="https://mellow-ip-watch.seris-omarchakib.workers.dev/.well-known/mcp/server-card.json">MCP Server Card</a> &middot;
-  <a href="https://mellow-ip-watch.seris-omarchakib.workers.dev/llms.txt">llms.txt</a>
+  <a href="https://mellow-ip-watch.mellow-data.workers.dev/openapi.json">OpenAPI 3.1</a> &middot;
+  <a href="https://mellow-ip-watch.mellow-data.workers.dev/.well-known/mcp/server-card.json">MCP Server Card</a> &middot;
+  <a href="https://mellow-ip-watch.mellow-data.workers.dev/llms.txt">llms.txt</a>
 </p>
 
 ---
@@ -30,7 +30,7 @@ Most trademark search tools only match text strings. This service indexes figura
 
 ## MCP Tools
 
-All six tools run over Streamable HTTP (`POST` JSON-RPC 2.0) at `https://mellow-ip-watch.seris-omarchakib.workers.dev/mcp`.
+All six tools run over Streamable HTTP (`POST` JSON-RPC 2.0) at `https://mellow-ip-watch.mellow-data.workers.dev/mcp`.
 
 | Tool | Auth | What It Does |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ Add this entry to `claude_desktop_config.json` or `.cursor/mcp.json`:
   "mcpServers": {
     "mellow-ip-watch": {
       "type": "http",
-      "url": "https://mellow-ip-watch.seris-omarchakib.workers.dev/mcp"
+      "url": "https://mellow-ip-watch.mellow-data.workers.dev/mcp"
     }
   }
 }
@@ -71,7 +71,7 @@ Add this entry to `.vscode/mcp.json`:
   "servers": {
     "mellow-ip-watch": {
       "type": "http",
-      "url": "https://mellow-ip-watch.seris-omarchakib.workers.dev/mcp"
+      "url": "https://mellow-ip-watch.mellow-data.workers.dev/mcp"
     }
   }
 }
@@ -86,7 +86,7 @@ Include `X-API-Key` in `headers` for higher limits and watch portfolio access:
   "mcpServers": {
     "mellow-ip-watch": {
       "type": "http",
-      "url": "https://mellow-ip-watch.seris-omarchakib.workers.dev/mcp",
+      "url": "https://mellow-ip-watch.mellow-data.workers.dev/mcp",
       "headers": {
         "X-API-Key": "YOUR_API_KEY"
       }
@@ -102,25 +102,25 @@ Include `X-API-Key` in `headers` for higher limits and watch portfolio access:
 Check live index health and per-office counts:
 
 ```bash
-curl -s "https://mellow-ip-watch.seris-omarchakib.workers.dev/v1/health"
+curl -s "https://mellow-ip-watch.mellow-data.workers.dev/v1/health"
 ```
 
 Search recent figurative UKIPO trademarks (no key needed for 5-row preview):
 
 ```bash
-curl -s "https://mellow-ip-watch.seris-omarchakib.workers.dev/v1/marks?office=UKIPO&has_image=1&limit=3"
+curl -s "https://mellow-ip-watch.mellow-data.workers.dev/v1/marks?office=UKIPO&has_image=1&limit=3"
 ```
 
 Find visually similar trademarks for an indexed registration using dual DINOv2 + OpenCLIP score fusion:
 
 ```bash
-curl -s "https://mellow-ip-watch.seris-omarchakib.workers.dev/v1/similar/UKIPO/UK00004474902?top_k=3"
+curl -s "https://mellow-ip-watch.mellow-data.workers.dev/v1/similar/UKIPO/UK00004474902?top_k=3"
 ```
 
 Search WIPO Hague industrial designs:
 
 ```bash
-curl -s "https://mellow-ip-watch.seris-omarchakib.workers.dev/v1/marks?office=WIPO_HAGUE&limit=3"
+curl -s "https://mellow-ip-watch.mellow-data.workers.dev/v1/marks?office=WIPO_HAGUE&limit=3"
 ```
 
 ---
