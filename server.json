@@ -4,7 +4,7 @@
   "title": "Mellow Visual IP Watch MCP",
   "description": "Visual trademark and design-patent similarity search over UKIPO and WIPO Hague publications.",
   "version": "1.0.1",
-  "websiteUrl": "https://mellow-data-portal.pages.dev",
+  "websiteUrl": "https://mellowdata.net",
   "repository": {
     "url": "https://github.com/mellow-data/mellow-ip-watch-mcp",
     "source": "github"
@@ -21,7 +21,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mellow-ip-watch.mellow-data.workers.dev/mcp",
+      "url": "https://ip.mellowdata.net/mcp",
       "headers": [
         {
           "name": "X-API-Key",

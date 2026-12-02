@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <a href="https://mellow-data-portal.pages.dev">Mellow Data Portal</a> &middot;
-  <a href="https://mellow-ip-watch.mellow-data.workers.dev/openapi.json">OpenAPI 3.1</a> &middot;
-  <a href="https://mellow-ip-watch.mellow-data.workers.dev/.well-known/mcp/server-card.json">MCP Server Card</a> &middot;
-  <a href="https://mellow-ip-watch.mellow-data.workers.dev/llms.txt">llms.txt</a>
+  <a href="https://mellowdata.net">Mellow Data Portal</a> &middot;
+  <a href="https://ip.mellowdata.net/openapi.json">OpenAPI 3.1</a> &middot;
+  <a href="https://ip.mellowdata.net/.well-known/mcp/server-card.json">MCP Server Card</a> &middot;
+  <a href="https://ip.mellowdata.net/llms.txt">llms.txt</a>
 </p>
 
 ---
@@ -21,16 +21,16 @@
 
 Most trademark search tools only match text strings. This service indexes figurative logos and industrial design drawings alongside verbal marks so you can catch visual knockoffs before opposition windows close.
 
-- **213,651 live registrations** (`205,936` UKIPO trademarks including Madrid Protocol designations, plus `7,715` WIPO Hague international industrial designs).
-- **118,683 searchable logo and design images** indexed for visual similarity search alongside text, Soundex/Metaphone phonetic match, and Nice/Locarno class filters.
-- **Phonetic & class filters** covering Soundex/Metaphone matching, Nice classes, Locarno classes, and publication dates.
-- **Weekly collision monitoring** for watched brand logos and product SKUs with Qwen2.5-VL risk summaries on paid API keys.
+- 213,651 live registrations (`205,936` UKIPO trademarks including Madrid Protocol designations, plus `7,715` WIPO Hague international industrial designs).
+- 118,683 searchable logo and design images indexed for visual similarity search alongside text, Soundex/Metaphone phonetic match, and Nice/Locarno class filters.
+- Phonetic & class filters covering Soundex/Metaphone matching, Nice classes, Locarno classes, and publication dates.
+- Weekly collision monitoring for watched brand logos and product SKUs with Qwen2.5-VL risk summaries on paid API keys.
 
 ---
 
 ## MCP Tools
 
-All six tools run over Streamable HTTP (`POST` JSON-RPC 2.0) at `https://mellow-ip-watch.mellow-data.workers.dev/mcp`.
+All six tools run over Streamable HTTP (`POST` JSON-RPC 2.0) at `https://ip.mellowdata.net/mcp`.
 
 | Tool | Auth | What It Does |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ Add this entry to `claude_desktop_config.json` or `.cursor/mcp.json`:
   "mcpServers": {
     "mellow-ip-watch": {
       "type": "http",
-      "url": "https://mellow-ip-watch.mellow-data.workers.dev/mcp"
+      "url": "https://ip.mellowdata.net/mcp"
     }
   }
 }
@@ -71,7 +71,7 @@ Add this entry to `.vscode/mcp.json`:
   "servers": {
     "mellow-ip-watch": {
       "type": "http",
-      "url": "https://mellow-ip-watch.mellow-data.workers.dev/mcp"
+      "url": "https://ip.mellowdata.net/mcp"
     }
   }
 }
@@ -86,7 +86,7 @@ Include `X-API-Key` in `headers` for higher limits and watch portfolio access:
   "mcpServers": {
     "mellow-ip-watch": {
       "type": "http",
-      "url": "https://mellow-ip-watch.mellow-data.workers.dev/mcp",
+      "url": "https://ip.mellowdata.net/mcp",
       "headers": {
         "X-API-Key": "YOUR_API_KEY"
       }
@@ -102,34 +102,34 @@ Include `X-API-Key` in `headers` for higher limits and watch portfolio access:
 Check live index health and per-office counts:
 
 ```bash
-curl -s "https://mellow-ip-watch.mellow-data.workers.dev/v1/health"
+curl -s "https://ip.mellowdata.net/v1/health"
 ```
 
 Search recent figurative UKIPO trademarks (pass your API key in `X-API-Key`):
 
 ```bash
-curl -s -H "X-API-Key: YOUR_API_KEY" "https://mellow-ip-watch.mellow-data.workers.dev/v1/marks?office=UKIPO&has_image=1&limit=3"
+curl -s -H "X-API-Key: YOUR_API_KEY" "https://ip.mellowdata.net/v1/marks?office=UKIPO&has_image=1&limit=3"
 ```
 
 Find visually similar trademarks and designs for any indexed registration:
 
 ```bash
-curl -s -H "X-API-Key: YOUR_API_KEY" "https://mellow-ip-watch.mellow-data.workers.dev/v1/similar/UKIPO/UK00004474902?top_k=3"
+curl -s -H "X-API-Key: YOUR_API_KEY" "https://ip.mellowdata.net/v1/similar/UKIPO/UK00004474902?top_k=3"
 ```
 
 Search WIPO Hague industrial designs:
 
 ```bash
-curl -s -H "X-API-Key: YOUR_API_KEY" "https://mellow-ip-watch.mellow-data.workers.dev/v1/marks?office=WIPO_HAGUE&limit=3"
+curl -s -H "X-API-Key: YOUR_API_KEY" "https://ip.mellowdata.net/v1/marks?office=WIPO_HAGUE&limit=3"
 ```
 
 ---
 
 ## Related Mellow Data Servers
 
-- **Mellow Data MCP (6 Public Datasets, 95,722 Rows):** [mellow-data/mellow-data-mcp](https://github.com/mellow-data/mellow-data-mcp)
-- **Live Portal:** [mellow-data-portal.pages.dev](https://mellow-data-portal.pages.dev)
-- **Support:** `y4gamer2@gmail.com`
+- Mellow Data MCP (6 Public Datasets, 95,722 Rows): [mellow-data/mellow-data-mcp](https://github.com/mellow-data/mellow-data-mcp)
+- Live Portal: [mellowdata.net](https://mellowdata.net)
+- Support: `hello@mellowdata.net`
 
 ## License
 
