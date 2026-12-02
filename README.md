@@ -21,8 +21,8 @@
 
 Most trademark search tools only match text strings. This service indexes figurative logos and industrial design drawings alongside verbal marks so you can catch visual knockoffs before opposition windows close.
 
-- **4,154 live registrations** (`4,139` UKIPO trademarks including Madrid Protocol designations, plus `15` WIPO Hague international industrial designs).
-- **1,727 indexed image views** embedded with both `DINOv2-base` (`768d`) and `OpenCLIP ViT-B/32` (`512d`) vectors in Cloudflare Vectorize for calibrated score fusion.
+- **213,651 live registrations** (`205,936` UKIPO trademarks including Madrid Protocol designations, plus `7,715` WIPO Hague international industrial designs).
+- **118,683 searchable logo and design images** indexed for visual similarity search alongside text, Soundex/Metaphone phonetic match, and Nice/Locarno class filters.
 - **Phonetic & class filters** covering Soundex/Metaphone matching, Nice classes, Locarno classes, and publication dates.
 - **Weekly collision monitoring** for watched brand logos and product SKUs with Qwen2.5-VL risk summaries on paid API keys.
 
@@ -105,31 +105,31 @@ Check live index health and per-office counts:
 curl -s "https://mellow-ip-watch.mellow-data.workers.dev/v1/health"
 ```
 
-Search recent figurative UKIPO trademarks (no key needed for 5-row preview):
+Search recent figurative UKIPO trademarks (pass your API key in `X-API-Key`):
 
 ```bash
-curl -s "https://mellow-ip-watch.mellow-data.workers.dev/v1/marks?office=UKIPO&has_image=1&limit=3"
+curl -s -H "X-API-Key: YOUR_API_KEY" "https://mellow-ip-watch.mellow-data.workers.dev/v1/marks?office=UKIPO&has_image=1&limit=3"
 ```
 
-Find visually similar trademarks for an indexed registration using dual DINOv2 + OpenCLIP score fusion:
+Find visually similar trademarks and designs for any indexed registration:
 
 ```bash
-curl -s "https://mellow-ip-watch.mellow-data.workers.dev/v1/similar/UKIPO/UK00004474902?top_k=3"
+curl -s -H "X-API-Key: YOUR_API_KEY" "https://mellow-ip-watch.mellow-data.workers.dev/v1/similar/UKIPO/UK00004474902?top_k=3"
 ```
 
 Search WIPO Hague industrial designs:
 
 ```bash
-curl -s "https://mellow-ip-watch.mellow-data.workers.dev/v1/marks?office=WIPO_HAGUE&limit=3"
+curl -s -H "X-API-Key: YOUR_API_KEY" "https://mellow-ip-watch.mellow-data.workers.dev/v1/marks?office=WIPO_HAGUE&limit=3"
 ```
 
 ---
 
 ## Related Mellow Data Servers
 
-- **Mellow Data MCP (6 Public Datasets, 97,343 Rows):** [mellow-data/mellow-data-mcp](https://github.com/mellow-data/mellow-data-mcp)
+- **Mellow Data MCP (6 Public Datasets, 95,722 Rows):** [mellow-data/mellow-data-mcp](https://github.com/mellow-data/mellow-data-mcp)
 - **Live Portal:** [mellow-data-portal.pages.dev](https://mellow-data-portal.pages.dev)
-- **Support:** `support@mellowdata.dev`
+- **Support:** `y4gamer2@gmail.com`
 
 ## License
 
