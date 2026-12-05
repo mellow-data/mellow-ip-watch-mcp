@@ -2,7 +2,7 @@
   <img src="assets/logo.png" alt="Mellow Data logo" width="84" height="84">
 </p>
 
-<h1 align="center">Mellow Visual IP Watch MCP</h1>
+<h1 align="center">UKIPO Visual Trademark Watch MCP</h1>
 
 <p align="center">
   Visual trademark similarity search over weekly UKIPO publications. Available over REST and Streamable HTTP MCP.
@@ -24,7 +24,7 @@ Most trademark search tools only match text strings. This service indexes figura
 - `210,140` live UKIPO trademarks (including Madrid Protocol designations).
 - `90,292` indexed logo images across `81,266` marks, embedded with dual `DINOv2-base` (`768d`) and `OpenCLIP ViT-B/32` (`512d`) vectors in Cloudflare Vectorize.
 - Phonetic and class filters covering Soundex/Metaphone matching, Nice classes, and publication dates.
-- Weekly collision monitoring for watched brand logos and product SKUs with `Qwen2.5-VL` risk summaries.
+- Weekly visual similarity monitoring for watched brand logos and product SKUs with `Qwen2.5-VL` risk summaries.
 
 ---
 
@@ -37,9 +37,9 @@ All six tools run over Streamable HTTP (`POST` JSON-RPC 2.0) at `https://ip.mell
 | `search_ip_marks` | API key | Search UKIPO trademarks by text, phonetic match, or Nice class. |
 | `find_similar_marks` | API key | Run `DINOv2` (`768d`) and `OpenCLIP` (`512d`) visual similarity lookup for an indexed registration. |
 | `visual_clearance_search` | API key | Run a visual clearance check using verbal text, class filters, or precomputed vectors. |
-| `list_watch_portfolio` | API key | List watched brand logos and product SKUs configured for weekly collision checks. |
+| `list_watch_portfolio` | API key | List watched brand logos and product SKUs configured for weekly visual similarity checks. |
 | `create_watch_item` | API key | Add a brand logo or product SKU image to your weekly visual watch list. |
-| `list_collision_alerts` | API key | Read `Qwen2.5-VL` verified visual collision alerts and risk summaries for watched items. |
+| `list_collision_alerts` | API key | Read `Qwen2.5-VL` verified visual similarity alerts and risk summaries for watched items. |
 
 ---
 
